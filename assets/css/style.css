@@ -12,6 +12,9 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+/* Esconde a barra de rolagem mantendo a rolagem normal */
+html, body, * { scrollbar-width: none; -ms-overflow-style: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { width: 0; height: 0; display: none; }
 body { margin: 0; background: #000; color: var(--cream); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
 img { display: block; max-width: 100%; }
 button { font-family: inherit; }
