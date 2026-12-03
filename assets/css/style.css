@@ -50,6 +50,16 @@ a { color: inherit; }
 }
 .sprite { width: 100%; height: 100%; background-repeat: no-repeat; animation: flt var(--dur, 6s) ease-in-out var(--delay, 0s) infinite alternate; }
 
+/* Deriva orgânica dos elementos do destaque: X, Y e rotação em camadas separadas,
+   cada uma com período próprio, para o movimento nunca se repetir de forma mecânica. */
+@keyframes dfx { from { transform: translate3d(calc(var(--ax) * -1), 0, 0); } to { transform: translate3d(var(--ax), 0, 0); } }
+@keyframes dfy { from { transform: translate3d(0, calc(var(--ay) * -1), 0); } to { transform: translate3d(0, var(--ay), 0); } }
+@keyframes dfr { from { transform: rotate(calc(var(--r) * -1)) scale(calc(1 - var(--s))); } to { transform: rotate(var(--r)) scale(calc(1 + var(--s))); } }
+.drift-x, .drift-y, .drift-r { width: 100%; height: 100%; will-change: transform; animation-timing-function: cubic-bezier(.37, 0, .63, 1); animation-iteration-count: infinite; animation-direction: alternate; }
+.drift-x { animation-name: dfx; }
+.drift-y { animation-name: dfy; }
+.drift-r { animation-name: dfr; background-repeat: no-repeat; }
+
 /* ---------- Barra de seções (aparece após o destaque) ---------- */
 .section-bar {
   position: fixed; top: 16px; left: 50%; z-index: 50;
@@ -80,8 +90,8 @@ a { color: inherit; }
 .hero-backdrop.is-active { opacity: .9; }
 .slide { position: absolute; inset: 0; overflow: hidden; will-change: transform; }
 .stage { position: absolute; left: 50%; top: 50%; width: max(100%, calc(min(100vh, 1080px) * 1.792)); aspect-ratio: 1920 / 1072; transform: translate(-50%, -50%); }
-.stage-img { position: absolute; inset: -12px; background-size: 100% 100%; transform: translate3d(calc(var(--mx) * -8px), calc(var(--my) * -6px), 0); transition: transform 1.2s var(--ease-out); }
-.hero-sprite { position: absolute; transform: translate3d(calc(var(--mx) * var(--px)), calc(var(--my) * var(--py)), 0); transition: transform .6s var(--ease-out); }
+.stage-img { position: absolute; inset: -12px; background-size: 100% 100%; transform: translate3d(calc(var(--mx) * -18px), calc(var(--my) * -14px), 0); transition: transform 1s cubic-bezier(.16, 1, .3, 1); }
+.hero-sprite { position: absolute; transform: translate3d(calc(var(--mx) * var(--px)), calc(var(--my) * var(--py)), 0); transition: transform var(--lag, 1s) cubic-bezier(.16, 1, .3, 1); }
 .shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(12, 8, 8, .74) 0%, rgba(12, 8, 8, .46) 30%, rgba(12, 8, 8, 0) 56%), linear-gradient(0deg, rgba(12, 8, 8, .7) 0, rgba(12, 8, 8, 0) 240px); }
 .hero-fade { position: absolute; left: -2px; right: -2px; bottom: -4px; height: 464px; z-index: 3; pointer-events: none; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, .25) 30%, rgba(0, 0, 0, .6) 55%, rgba(0, 0, 0, .9) 80%, #000 96%, #000 100%); }
 
@@ -236,6 +246,6 @@ a { color: inherit; }
   .btn-outline { font-size: 11px; letter-spacing: .1em; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .sprite, .mq-track { animation: none; }
+  .sprite, .mq-track, .drift-x, .drift-y, .drift-r { animation: none; }
   html { scroll-behavior: auto; }
 }

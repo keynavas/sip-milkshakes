@@ -40,13 +40,20 @@
 
     var at = SPR[fl.key];
     var spritesHtml = at.s.filter(function (b) { return b[7]; }).map(function (b, j) {
-      var x = b[0], y = b[1], w = b[2], h = b[3];
-      var d = Math.min(1.7, 0.35 + h / 170), s = seed(k * 50 + j);
+      var x = b[0], y = b[1], w = b[2], h = b[3], ice = !!b[8];
+      var d = Math.min(1.7, 0.35 + h / 170);
+      var s = seed(k * 50 + j), s2 = seed(k * 50 + j + 17.3), s3 = seed(k * 50 + j + 41.9);
+      // Itens maiores (mais "perto") se deslocam mais e são mais lentos; o gelo gira mais que frutas e grãos.
+      var ax = (3 + d * 7 * s2).toFixed(1), ay = (5 + d * 9 + s * 5).toFixed(1);
+      var rot = (ice ? 5 + s3 * 8 : 1.5 + s3 * 4.5).toFixed(1), sc = (0.008 + d * 0.008).toFixed(3);
+      var dy = (4.4 + d * 1.8 + s * 2.6).toFixed(2), dx = (6.3 + d * 2.2 + s2 * 3.4).toFixed(2), dr = (7.1 + s3 * 5.3 + (ice ? 0 : d * 2)).toFixed(2);
       return '<div class="hero-sprite" style="left:' + pct(x / SW * 100) + ';top:' + pct(y / SH * 100) +
         ';width:' + pct(w / SW * 100) + ';height:' + pct(h / SH * 100) + ';z-index:' + (d > 1.2 ? 3 : 1) +
-        ';--px:' + (-30 * d * PARALLAX).toFixed(1) + 'px;--py:' + (-22 * d * PARALLAX).toFixed(1) + 'px">' +
-        '<div class="sprite sp-' + fl.key + '" style="' + atlasStyle(at, b) +
-        '--a:' + (6 + s * 10).toFixed(1) + 'px;--r:' + (2 + s * 6).toFixed(1) + 'deg;--dur:' + (4 + s * 4).toFixed(2) + 's;--delay:' + (-s * 8).toFixed(2) + 's"></div></div>';
+        ';--px:' + (-72 * d * PARALLAX).toFixed(1) + 'px;--py:' + (-52 * d * PARALLAX).toFixed(1) + 'px;--lag:' + (0.6 + d * 0.45).toFixed(2) + 's">' +
+        '<div class="drift-x" style="--ax:' + ax + 'px;animation-duration:' + dx + 's;animation-delay:' + (-s2 * 11).toFixed(2) + 's">' +
+        '<div class="drift-y" style="--ay:' + ay + 'px;animation-duration:' + dy + 's;animation-delay:' + (-s * 9).toFixed(2) + 's">' +
+        '<div class="drift-r sp-' + fl.key + '" style="' + atlasStyle(at, b) + '--r:' + rot + 'deg;--s:' + sc + ';animation-duration:' + dr + 's;animation-delay:' + (-s3 * 13).toFixed(2) + 's"></div>' +
+        '</div></div></div>';
     }).join('');
 
     var sl = document.createElement('div');
